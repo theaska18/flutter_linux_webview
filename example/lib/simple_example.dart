@@ -33,15 +33,24 @@ import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:flutter_linux_webview/flutter_linux_webview.dart';
 
-void main() {
+void main() async {
   // ensureInitialized() is required if the plugin is initialized before runApp()
   WidgetsFlutterBinding.ensureInitialized();
 
   // Run `LinuxWebViewPlugin.initialize()` first before creating a WebView.
   LinuxWebViewPlugin.initialize(options: <String, String?>{
-    'user-agent': 'UA String',
+    'user-agent':
+        'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36',
     'remote-debugging-port': '8888',
     'autoplay-policy': 'no-user-gesture-required',
+    'enable-media-stream': null,
+
+    // 🧪 Lewati dialog izin kamera/mic (hanya untuk debugging)
+    'use-fake-ui-for-media-stream': null,
+
+    // 🔧 Debug only: nonaktifkan sandbox jika permission bermasalah
+    'no-sandbox': null,
+    'disable-setuid-sandbox': null,
   });
 
   // Configure [WebView] to use the [LinuxWebView].
@@ -91,7 +100,8 @@ class _WebViewExampleState extends State<_WebViewExample>
         title: const Text('flutter_linux_webview example'),
       ),
       body: WebView(
-        initialUrl: 'https://flutter.dev',
+        initialUrl:
+            'https://emtvideo.emetrotel.net/InfinityOneuNZIuI23Eeyrkw51Wls7Hg--3065VideoTest1__3065VideoTest2?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJqaXRzaSIsImNvbnRleHQiOnsidXNlciI6eyJhdmF0YXIiOiJodHRwczovL21pbGFub2RlbW8uZW1ldHJvdGVsLm5ldDoyMTMyNi9hdmF0YXIvMzAuc3ZnIiwiZW1haWwiOiJpbmZpbml0eW9uZXVzZXIrdmlkZW90ZXN0MkBnbWFpbC5jb20iLCJpZCI6IjliNDlhN2MyLWQ1YTItNDAyZi04NWM3LWQyYmViMjAwOTc3MCIsIm5hbWUiOiIzMDY1VmlkZW9UZXN0MiJ9fSwiZXhwIjoxNzUxOTk5NDg1LCJpYXQiOjE3NTE5OTIyODUsImlzcyI6ImluZmluaXR5X29uZSIsImp0aSI6IjMxODU3Y3JwNmk4MmYzM2s0bzAxMG1uMSIsIm1vZGVyYXRvciI6dHJ1ZSwibmJmIjoxNzUxOTkyMjg1LCJyb29tIjoiSW5maW5pdHlPbmV1TlpJdUkyM0VleXJrdzUxV2xzN0hnLS0zMDY1VmlkZW9UZXN0MV9fMzA2NVZpZGVvVGVzdDIiLCJzdWIiOiJodHRwczovL2VtdHZpZGVvLmVtZXRyb3RlbC5uZXQifQ.4Jy2jQCD5Yz7xEf9bpt7moHI6n9oLG6eFO9po74I7yE#jitsi_meet_external_api_id=0&interfaceConfig.SHOW_JITSI_WATERMARK=false&interfaceConfig.SHOW_WATERMARK_FOR_GUESTS=false&interfaceConfig.SHOW_PROMOTIONAL_CLOSE_PAGE=false&userInfo.displayName=3065VideoTest2&appData.localStorageContent=null',
         initialCookies: const [
           WebViewCookie(name: 'mycookie', value: 'foo', domain: 'flutter.dev')
         ],

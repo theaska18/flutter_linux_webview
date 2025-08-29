@@ -56,7 +56,12 @@
         "variant": "cpp",
         "numeric": "cpp",
         "random": "cpp",
-        "bit": "cpp"
+        "bit": "cpp",
+        "compare": "cpp",
+        "concepts": "cpp",
+        "numbers": "cpp",
+        "semaphore": "cpp",
+        "stop_token": "cpp"
     },
     "files.insertFinalNewline": true,
     "files.trimFinalNewlines": true

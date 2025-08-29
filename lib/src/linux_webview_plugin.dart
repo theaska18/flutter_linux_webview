@@ -100,13 +100,16 @@ class LinuxWebViewPlugin {
   /// You do not necessarily need to wait for this method to complete. [channel]
   /// is resolved when this initialization is completed.
   static Future<void> initialize({Map<String, String?>? options}) async {
+    print("Initialize---");
     _channel.setMethodCallHandler(WebViewLinuxPlatformController.onMethodCall);
+    print("Initialize---2");
     setupLogger();
+    print("Initialize---3");
     _pluginState = _PluginState.initializing;
-
+    print("Initialize-${Platform.environment['XDG_SESSION_TYPE']}--4");
     final Map<String, String?> defaultSwitches = {
       if (Platform.environment['XDG_SESSION_TYPE'] == 'wayland')
-        'ozone-platform': 'wayland'
+        'ozone-platform': 'x11',
     };
 
     final Map<String, String?> essentialSwitches = {
@@ -128,12 +131,14 @@ class LinuxWebViewPlugin {
     ];
 
     log.fine('Initialize the plugin with args: $commandLineArgs');
-
+    print("Initialize---5");
     await _channel.invokeMethod('startCef', <String, dynamic>{
       'commandLineArgs': commandLineArgs,
     });
     _pluginState = _PluginState.initialized;
+    print("Initialize---7");
     _pluginInitDone.complete();
+    print("Initialize---6");
     log.fine('LinuxWebViewPlugin initialization done.');
   }
 
